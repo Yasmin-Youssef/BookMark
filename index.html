@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookmark</title>
+    <!-- Link Icon img -->
+    <link rel="shortcut icon" href="img/bookmark.png" type="image/x-icon">
+    <!-- Font google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=PT+Sans+Caption:wght@400;700&family=Pacifico&family=Righteous&display=swap"
+        rel="stylesheet">
+    <!-- Fontawesom -->
+    <link rel="stylesheet" href="Css/all.min.css">
+    <!-- Bootstrap Css -->
+    <link rel="stylesheet" href="Css/bootstrap.min.css">
+    <!-- Main Css -->
+    <link rel="stylesheet" href="Css/style.css">
+</head>
+
+<body class=" pb-4">
+    <div class="text-center">
+
+        <h1 class="my-5 position-relative ">Bookmarker</h1>
+    </div>
+    <div class="container w-75 m-auto px-5 py-4">
+        <h2 class="my-3 pb-3 text-center "><i class="fa-solid fa-bookmark"></i> Bookmark your favorite sites <i
+                class="fa-solid fa-bookmark"></i></h2>
+        <div class="my-3">
+
+            <label for="name" class="w-100 text-start"><i class="fa-solid fa-book-bookmark pe-2"></i> Site Name</label>
+            <input type="text" oninput="validForm(this)" id="name" class="form-control my-1"
+                placeholder="Bookmark Name">
+            <div class="alert alert-danger py-2 d-none mt-2">
+                Name must start with capital letter and contain at least 3 characters
+            </div>
+        </div>
+        <div class="my-3">
+            <label for="burl" class="w-100 text-start "><i class="fa-solid fa-link pe-2"></i> Site URL</label>
+            <input type="url" oninput="validForm(this)" id="burl" class="form-control my-1" placeholder="Website URL">
+            <div class="alert alert-danger py-2 d-none mt-2">
+                Enter a valid URL
+            </div>
+        </div>
+
+        <button id="addBtn" onclick="addInput()" class="btn btn1 py-2 px-5 m-auto d-block ">Submit</button>
+        <button id="updateBtn" onclick="getForm()" class="btn btn2 py-2 px-5 m-auto d-block d-none">Update</button>
+
+    </div>
+    <div id="cardLayer" class="position-fixed d-flex justify-content-center align-items-center d-none">
+        <div id="card" class="position-absolute  bg-light p-3">
+            <div class="close d-flex justify-content-between mb-4 pt-2" >
+                <div>
+                    
+                <span class="border border-0 rounded-circle bg-danger"></span>
+                <span class="border border-0 rounded-circle bg-warning"></span>
+                <span class="border border-0 rounded-circle bg-success"></span>
+                </div>
+                <div><i class="fa-solid fa-xmark m-1 fs-4"></i></div>
+            </div>
+            <p class="">Site Name or Url is not valid ,Please follow the rules below:</p>
+            <p><i class="fa-solid fa-right-long"></i> Site name must contain at least 3 characters</p>
+            <p><i class="fa-solid fa-right-long"></i> Site URL must be a valid one</p>
+        </div>
+    </div>
+    <input id="searchBookmark" oninput="searchSite()" type="text" placeholder="Search..." class="form-control w-50 m-auto mt-3">
+    <table class="w-75 m-auto my-5 text-center">
+        <thead>
+            <th class="p-3">Index</th>
+            <th class="p-3">Website Name</th>
+            <th class="p-3">Update</th>
+            <th class="p-3">Visit</th>
+            <th class="p-3">Delete</th>
+
+        </thead>
+
+        <tbody id="showBookmark">
+            <tr>
+                <td colspan="5">No Match</td>
+            </tr>
+            <!-- <tr class="" >
+            <td class="">1</td>
+            <td class=" ">Rout</td>
+            <td><button class="btn btn1"><i class="fa-solid fa-eye pe-2"></i> Visit</button></td>
+            <td><button class="btn btn2"><i class="fa-solid fa-trash-can"></i> Delete</button></td>
+        </tr> -->
+        </tbody>
+    </table>
+    <!-- Bootstrap Js -->
+    <script src="JS/bootstrap.bundle.min.js"></script>
+    <!-- Main Js -->
+    <script src="JS/index.js"></script>
+</body>
+
+</html>
